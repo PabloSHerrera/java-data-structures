@@ -1,6 +1,6 @@
 /**
- * Algoritmo QuickSort.
- * Modificado de https://github.com/andrewliu100/Algorithms/blob/master/Algorithms/src/geekspearls/sorting/QuickSort.java
+ * Quick sort algorithm.
+ * Adapted from https://github.com/andrewliu100/Algorithms/blob/master/Algorithms/src/geekspearls/sorting/QuickSort.java
  * COPYRIGHT (C) 2015 Andrew Liu. All Rights Reserved.
  *
  * @author Manuel Martinez

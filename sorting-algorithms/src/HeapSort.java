@@ -1,6 +1,6 @@
 /**
- * Algoritmo HeapSort.
- * Modificado de https://gist.github.com/jayeshsolanki93/10404428
+ * Heap sort algorithm.
+ * Adapted from https://gist.github.com/jayeshsolanki93/10404428
  *
  * @author Manuel Martinez
  * @author Pablo Herrera

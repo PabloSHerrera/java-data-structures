@@ -54,13 +54,13 @@ public class BinarySearchTree<E>{
             Inorder(node.right);
         }
     }
-    public boolean recursiveResearch(Node node,String key) {
+    public boolean recursiveSearch(Node node,String key) {
     if(node == null){
         return false;
     }
     if(node.data == key){
         return true;
     }
-    return recursiveResearch(node.left,key) || recursiveResearch(node.right,key);
+    return recursiveSearch(node.left,key) || recursiveSearch(node.right,key);
     }
 }

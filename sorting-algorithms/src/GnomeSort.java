@@ -1,8 +1,8 @@
 /**
- * Implementación del algoritmo GnomeSort.
- * Obtenido de https://github.com/nlfiedler/burstsort4j/blob/master/src/org/burstsort4j/Gnomesort.java 
+ * Implementation of the gnome sort algorithm.
+ * Taken from https://github.com/nlfiedler/burstsort4j/blob/master/src/org/burstsort4j/Gnomesort.java 
  * Nathan Fiedler 
- * Licencia: https://github.com/nlfiedler/burstsort4j/blob/master/LICENSE 
+ * License: https://github.com/nlfiedler/burstsort4j/blob/master/LICENSE 
  * 
  * @author Manuel Martinez
  * @author Pablo Herrera

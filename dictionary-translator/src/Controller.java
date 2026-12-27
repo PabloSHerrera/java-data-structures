@@ -22,14 +22,14 @@ public class Controller {
         try{
             i = Integer.parseInt(s);
             if(i <=0 || i > 2){
-                System.out.println("Escoja un valor del menu");
+                System.out.println("Choose an option from the menu");
                 return false;
             }
             else{
                 return true;
             }
         }catch (Exception e){
-            System.out.println("Escoja un valor del menu");
+            System.out.println("Choose an option from the menu");
             return false;
         }
     }
@@ -54,10 +54,10 @@ public class Controller {
         ArrayList<String> translation = new ArrayList<>();
 
         if (txtLanguage.equals(translateLanguage)) {
-            System.out.println("No se puede traducir al mismo idioma, intente de nuevo...");
+            System.out.println("The text cannot be translated into the same language, try again...");
         }
         if (txtLanguage.equals("E") && translateLanguage.equals("S")) {
-            //se crea el diccionario ingles-espaniol
+            //creates the English-Spanish dictionary
             HashMap dictionary = (HashMap) as.EnglishSpanishDictionary();
             for(int i =0;i<elements_to_compare.size();i++){
                 if(dictionary.containsKey(elements_to_compare.get(i))){
@@ -74,7 +74,7 @@ public class Controller {
             }
 
         if (txtLanguage.equals("E") && translateLanguage.equals("F")) {
-            //se crea el diccionario ingles-espaniol
+            //creates the English-French dictionary
             HashMap dictionary = (HashMap) as.EnglishFrenchDictionary();
             for(int i =0;i<elements_to_compare.size();i++){
                 if(dictionary.containsKey(elements_to_compare.get(i))){
@@ -90,7 +90,7 @@ public class Controller {
             }
         }
         if (txtLanguage.equals("S") && translateLanguage.equals("E")) {
-            //se crea el diccionario ingles-espaniol
+            //creates the Spanish-English dictionary
             HashMap dictionary = (HashMap) as.SpanishEnglishDictionary();
             for(int i =0;i<elements_to_compare.size();i++){
                 if(dictionary.containsKey(elements_to_compare.get(i))){
@@ -106,7 +106,7 @@ public class Controller {
             }
         }
         if (txtLanguage.equals("S") && translateLanguage.equals("F")) {
-            //se crea el diccionario ingles-espaniol
+            //creates the Spanish-French dictionary
             HashMap dictionary = (HashMap) as.SpanishFrenchDictionary();
             for(int i =0;i<elements_to_compare.size();i++){
                 if(dictionary.containsKey(elements_to_compare.get(i))){
@@ -122,7 +122,7 @@ public class Controller {
             }
         }
         if (txtLanguage.equals("F") && translateLanguage.equals("E")) {
-            //se crea el diccionario ingles-espaniol
+            //creates the French-English dictionary
             HashMap dictionary = (HashMap) as.FrenchEnglishDictionary();
             for(int i =0;i<elements_to_compare.size();i++){
                 if(dictionary.containsKey(elements_to_compare.get(i))){
@@ -138,7 +138,7 @@ public class Controller {
             }
         }
         if (txtLanguage.equals("F") && translateLanguage.equals("S")) {
-            //se crea el diccionario ingles-espaniol
+            //creates the French-Spanish dictionary
             HashMap dictionary = (HashMap) as.FrenchSpanishDictionary();
             for(int i =0;i<elements_to_compare.size();i++){
                 if(dictionary.containsKey(elements_to_compare.get(i))){
@@ -153,7 +153,7 @@ public class Controller {
                 last_translation = last_translation+" "+s;
             }
         }
-        System.out.println("Enunciado en .txt\n "+sentence_inTxt);
+        System.out.println("Text in the .txt file\n "+sentence_inTxt);
         return last_translation;
     }
 }

@@ -1,6 +1,6 @@
 /**
- * Algoritmo MergeSort.
- * Modificado de:
+ * Merge sort algorithm.
+ * Adapted from:
  * Varun Upadhyay (https://github.com/varunu28)
  * Podshivalov Nikita (https://github.com/nikitap492)
  *

@@ -18,8 +18,8 @@ public class MyCalculator implements  Calculator{
      */
     @Override
     public double calculate(String operation) {
-        String[] operacion = operation.split("");
-        ArrayList<String> Arr_for_Stack = new ArrayList<>(Arrays.asList(operacion));
+        String[] tokens = operation.split("");
+        ArrayList<String> Arr_for_Stack = new ArrayList<>(Arrays.asList(tokens));
 
         ArrayList<Double> num_array = new ArrayList<>();
         ArrayList<String> op_array = new ArrayList<>();
@@ -40,7 +40,7 @@ public class MyCalculator implements  Calculator{
 
         //stacks were created, it is time to calculate
         while(num_stack.size() > 1){
-            String operador = String.valueOf(op_stack.remove());
+            String operator = String.valueOf(op_stack.remove());
             String N1 = String.valueOf(num_stack.remove());
             String N2 = String.valueOf(num_stack.remove());
 
@@ -48,19 +48,19 @@ public class MyCalculator implements  Calculator{
             double B = Double.parseDouble(N2);
             double result;
 
-            if(operador.equals("+")){
+            if(operator.equals("+")){
                 result = A+B;
                 num_stack.add(result);
             }
-            if(operador.equals("-")){
+            if(operator.equals("-")){
                 result = A-B;
                 num_stack.add(result);
             }
-            if(operador.equals("*")){
+            if(operator.equals("*")){
                 result = A*B;
                 num_stack.add(result);
             }
-            if(operador.equals("/")){
+            if(operator.equals("/")){
                 result = A/B;
                 num_stack.add(result);
             }

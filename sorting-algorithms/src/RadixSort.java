@@ -1,6 +1,6 @@
 /**
- * Algoritmo RadixSort.
- * Modificado de https://github.com/argonautica/sorting-algorithms/blob/master/Java/RadixSort.java
+ * Radix sort algorithm.
+ * Adapted from https://github.com/argonautica/sorting-algorithms/blob/master/Java/RadixSort.java
  *
  * @author Manuel Martinez
  * @author Pablo Herrera

@@ -1,0 +1,7 @@
+Juan Perez,broken leg,C
+Maria Ramirez,appendicitis,A
+Lorenzo Toledo,chikungunya,E
+Carmen Sarmientos,labour pains,B
+Juana Lopez,appendicitis,A
+Dolores Juarez,labour pains,B
+Joselina Herrera,broken leg,C
