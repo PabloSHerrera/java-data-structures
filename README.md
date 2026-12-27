@@ -8,7 +8,7 @@ Six Java programs, each one built around a classic data structure or algorithm. 
 | [hospital-priority-queue](hospital-priority-queue) | Decides which patient is seen first, by urgency | Priority queue, built from scratch on a heap and compared with Java's own `PriorityQueue` |
 | [dictionary-translator](dictionary-translator) | Translates a text word by word between English, Spanish and French | Binary search tree, hash maps |
 | [sorting-algorithms](sorting-algorithms) | Runs gnome, merge, quick, radix and heap sort, with a program to measure their running time | Sorting, benchmarking |
-| [stack-calculator](stack-calculator) | Reads an expression from a file and calculates it step by step | Stack, interfaces |
+| [stack-calculator](stack-calculator) | Reads a postfix expression from a file and calculates it | Stack, interfaces |
 | [radio-simulator](radio-simulator) | Simulates a car radio with AM/FM and favorite stations | Interfaces, input validation |
 
 ## Example: shortest route between two cities
@@ -42,7 +42,7 @@ The other projects run the same way, with two differences:
 
 ## Notes
 
-- The calculator works with single-digit numbers and applies the operators in the order they appear.
+- The calculator works with single-digit numbers.
 - The sorting algorithms are adapted from public implementations, credited at the top of each file.
 
 ## Authors

@@ -25,9 +25,8 @@ public class Controller {
         //Program tries to find the file. By default it already exists and is called expression.txt.
         try{
             FileReader data = new FileReader(file);
-            int i = 0;
-            while(i!=-1){
-                i = data.read();
+            int i;
+            while((i = data.read())!=-1){
                 char character = (char)i;
                 //each character is added to the list of Strings
                 String command = String.valueOf(character);
@@ -54,6 +53,10 @@ public class Controller {
                 double result = calculator.calculate(PostfixOperation);
                 System.out.println("Result: "+result);
             }//if Array is not empty
+        }
+
+        catch(IllegalArgumentException e){
+            System.out.println(e.getMessage());
         }
 
         catch(IOException e){

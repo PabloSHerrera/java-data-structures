@@ -7,67 +7,44 @@
  */
 
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
 
 public class MyCalculator implements  Calculator{
     /**
-     * Calculates the result of a postfix operation
+     * Calculates the result of a postfix operation. Numbers have a single digit and spaces are ignored
      * @param operation String containing the operation to be calculated.
      * @return double calculated
      */
     @Override
     public double calculate(String operation) {
-        String[] tokens = operation.split("");
-        ArrayList<String> Arr_for_Stack = new ArrayList<>(Arrays.asList(tokens));
+        MyStack stack = new MyStack(new ArrayList<Double>());
 
-        ArrayList<Double> num_array = new ArrayList<>();
-        ArrayList<String> op_array = new ArrayList<>();
-
-        for (String s : Arr_for_Stack) {
-            try {
-                double constant = Double.parseDouble(s);
-                num_array.add(constant);
-            } catch (NumberFormatException e) {
-                op_array.add(s);
+        for (char c : operation.toCharArray()) {
+            if (Character.isWhitespace(c)) {
+                continue;
+            }
+            //numbers wait in the stack until an operator needs them
+            if (Character.isDigit(c)) {
+                stack.add((double) Character.getNumericValue(c));
+                continue;
+            }
+            if (stack.size() < 2) {
+                throw new IllegalArgumentException("Invalid postfix expression: " + operation);
+            }
+            //the operator is applied to the last two values
+            double B = (double) stack.remove();
+            double A = (double) stack.remove();
+            switch (c) {
+                case '+': stack.add(A+B); break;
+                case '-': stack.add(A-B); break;
+                case '*': stack.add(A*B); break;
+                case '/': stack.add(A/B); break;
+                default: throw new IllegalArgumentException("Unknown operator: " + c);
             }
         }
-        Collections.reverse(num_array);
-        Collections.reverse(op_array);
-        //elements were added to their respective Arrays so they can be manipulated with Stacks
-        MyStack num_stack = new MyStack(num_array);
-        MyStack op_stack = new MyStack(op_array);
-
-        //stacks were created, it is time to calculate
-        while(num_stack.size() > 1){
-            String operator = String.valueOf(op_stack.remove());
-            String N1 = String.valueOf(num_stack.remove());
-            String N2 = String.valueOf(num_stack.remove());
-
-            double A = Double.parseDouble(N1);
-            double B = Double.parseDouble(N2);
-            double result;
-
-            if(operator.equals("+")){
-                result = A+B;
-                num_stack.add(result);
-            }
-            if(operator.equals("-")){
-                result = A-B;
-                num_stack.add(result);
-            }
-            if(operator.equals("*")){
-                result = A*B;
-                num_stack.add(result);
-            }
-            if(operator.equals("/")){
-                result = A/B;
-                num_stack.add(result);
-            }
+        if (stack.size() != 1) {
+            throw new IllegalArgumentException("Invalid postfix expression: " + operation);
         }
-        String Result = String.valueOf(num_stack.remove());
-        double FinalResult = Double.parseDouble(Result);
-        return FinalResult;
+        return (double) stack.remove();
     }
 
 }

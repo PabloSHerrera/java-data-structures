@@ -31,15 +31,15 @@ public class Main {
             BinarySearchTree bst_spanish = new BinarySearchTree();
             ArrayList<String> keys_spanish = new ArrayList<>(SpanishDictionary.keySet());
             Node root_spanish = null;
-            for(int i = 0;i<keys.size();i++){
-                root_spanish = bst_spanish.insert(root_spanish,keys.get(i));
+            for(int i = 0;i<keys_spanish.size();i++){
+                root_spanish = bst_spanish.insert(root_spanish,keys_spanish.get(i));
             }
             //---------------------------------------------------------------------------
             BinarySearchTree bst_french = new BinarySearchTree();
             ArrayList<String> keys_french = new ArrayList<>(FrenchDictionary.keySet());
             Node root_french = null;
-            for(int i = 0;i<keys.size();i++){
-                root_french = bst_french.insert(root_spanish,keys.get(i));
+            for(int i = 0;i<keys_french.size();i++){
+                root_french = bst_french.insert(root_french,keys_french.get(i));
             }
             //------------------------------------------------------------------------------
 
@@ -74,9 +74,9 @@ public class Main {
                 if(txtLanguage.equals("E")){
                     translation = Controller.Translate(txtLanguage,translateLanguage,bst_english,root);
                 }else if(txtLanguage.equals("S")){
-                    translation = Controller.Translate(txtLanguage,translateLanguage,bst_spanish,root);
+                    translation = Controller.Translate(txtLanguage,translateLanguage,bst_spanish,root_spanish);
                 }else if(txtLanguage.equals("F")){
-                    translation = Controller.Translate(txtLanguage,translateLanguage,bst_french,root);
+                    translation = Controller.Translate(txtLanguage,translateLanguage,bst_french,root_french);
                 }
                 System.out.println("Translation:\n"+translation);
                 System.exit(0);

@@ -1,35 +1,33 @@
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-
-import java.util.ArrayList;
-import java.util.Arrays;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 class MyCalculatorTest {
 
-    @BeforeEach
-    void setUp() {
+    private final MyCalculator calculator = new MyCalculator();
+
+    @Test
+    void calculatesFromLeftToRight() {
+        assertEquals(15.0, calculator.calculate("12+4*3+"));
     }
 
     @Test
-    void calculate() {
-        String op = "12*4+3+";
-        String[] chars = op.split("");
-        ArrayList<String> expression = new ArrayList<>(Arrays.asList(chars));
+    void calculatesNestedOperations() {
+        assertEquals(7.0, calculator.calculate("123*+"));
+        assertEquals(14.0, calculator.calculate("5 1 2 + 4 * + 3 -"));
+    }
 
-        ArrayList<Double> numbers = new ArrayList<>();
-        ArrayList<String> operators = new ArrayList<>();
+    @Test
+    void keepsTheOrderOfTheOperands() {
+        assertEquals(6.0, calculator.calculate("82-"));
+        assertEquals(4.0, calculator.calculate("82/"));
+    }
 
-        for (String s : expression) {
-            try {
-                Double num = Double.parseDouble(s);
-                numbers.add(num);
-            } catch (NumberFormatException e) {
-                operators.add(s);
-            }
-        }
-        double result = numbers.get(0);
-        assertEquals(1.0,result);
+    @Test
+    void rejectsInvalidExpressions() {
+        assertThrows(IllegalArgumentException.class, () -> calculator.calculate("1+"));
+        assertThrows(IllegalArgumentException.class, () -> calculator.calculate("12"));
+        assertThrows(IllegalArgumentException.class, () -> calculator.calculate(""));
+        assertThrows(IllegalArgumentException.class, () -> calculator.calculate("12x"));
     }
 }

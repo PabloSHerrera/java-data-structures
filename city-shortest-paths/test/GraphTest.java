@@ -108,4 +108,17 @@ class GraphTest {
         assertEquals(g.ShortestPath("a", "b"), "There is no path between a and b");
     }
 
+
+    @Test
+    void testDeleteEdgeAfterCalculatingPaths() {
+        Graph g = new Graph();
+        g.addEdge("a", "b", 1);
+        g.addEdge("b", "c", 1);
+        g.addEdge("a", "c", 5);
+        assertEquals("Distance: 2.0\na->b->c", g.ShortestPath("a", "c"));
+
+        g.deleteEdge("a", "b");
+        assertEquals("Distance: 5.0\na->c", g.ShortestPath("a", "c"));
+    }
+
 }

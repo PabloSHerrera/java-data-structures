@@ -156,6 +156,7 @@ public class Graph {
         int from = String_Integer.get(origin);
         int to = String_Integer.get(destination);
         matrix.setData(from, to, matrix.Infinity);
+        modified = true;
     }
 
     /**

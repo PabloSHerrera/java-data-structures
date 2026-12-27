@@ -58,7 +58,7 @@ public class BinarySearchTree<E>{
     if(node == null){
         return false;
     }
-    if(node.data == key){
+    if(node.data.equals(key)){
         return true;
     }
     return recursiveSearch(node.left,key) || recursiveSearch(node.right,key);

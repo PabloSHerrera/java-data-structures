@@ -26,19 +26,14 @@ class BinarySearchTreeTest {
         assertEquals(node.left,tree.insert(node.left,data));
     }
 
-
-
     @Test
     void recursiveSearch() {
-        Node node = new Node();
-        node.data = "dog";
-        String data = "dog";
-        boolean val;
-        if (node.data == data) {
-            val = true;
-        } else {
-            val = false;
+        BinarySearchTree tree = new BinarySearchTree();
+        Node root = null;
+        for (String word : new String[]{"dog", "house", "about"}) {
+            root = tree.insert(root, word);
         }
-        assertEquals(val, true);
+        assertTrue(tree.recursiveSearch(root, new String("house")));
+        assertFalse(tree.recursiveSearch(root, "cat"));
     }
 }
